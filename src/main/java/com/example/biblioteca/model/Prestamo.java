@@ -1,13 +1,14 @@
 package com.example.biblioteca.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "prestamos")
-@Data
+@Getter // Cambiado: Solo Getter y Setter, sin @Data
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Prestamo {
@@ -22,6 +23,6 @@ public class Prestamo {
 
     @ManyToOne
     @JoinColumn(name = "socio_id")
-    @JsonIgnore
+    @JsonBackReference // Indica que esta es la parte "hija" que no debe serializarse para evitar el bucle
     private Socio socio;
 }

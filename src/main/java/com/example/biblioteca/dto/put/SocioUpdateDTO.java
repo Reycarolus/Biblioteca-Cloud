@@ -16,4 +16,9 @@ public class SocioUpdateDTO {
 
     @NotBlank(message = "El estado del carnet es obligatorio")
     private String estadoCarnet;
+
+    @NotBlank(message = "El tipo del carnet es obligatorio")
+    private String tipoCarnet;
+
+
 }

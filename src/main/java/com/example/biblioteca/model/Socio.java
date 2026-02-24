@@ -1,12 +1,14 @@
 package com.example.biblioteca.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.List;
 
 @Entity
 @Table(name = "socios")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Socio {
@@ -22,5 +24,6 @@ public class Socio {
     private Carnet carnet;
 
     @OneToMany(mappedBy = "socio", cascade = CascadeType.ALL)
+    @JsonManagedReference // Indica que esta es la parte "padre" que sí debe mostrar la lista
     private List<Prestamo> prestamos;
 }
